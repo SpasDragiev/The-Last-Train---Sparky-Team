@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Last Train</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header><b>◈ THE LAST TRAIN</b><span>TRANSMISSION 07 / SURVIVAL PROTOCOL</span></header>
+    <main>
+        <div class="top">
+            <div>CHAPTER 01 <small>THE AWAKENING</small></div>
+            <div class="status">● SYSTEM ONLINE</div>
+        </div>
+        <div class="stage"><canvas id="world" width="1280" height="720"></canvas>
+            <section id="menu" class="overlay"><small>THE WORLD ENDED. THE JOURNEY DID NOT.</small>
+                <h1>THE LAST<br><em>TRAIN</em></h1>
+                <p>One survivor. One moving fortress. No way back.</p><button id="play">▶ START JOURNEY</button><button
+                    id="controls">HOW TO PLAY</button><button id="settings">SETTINGS</button>
+            </section>
+            <section id="panel" class="overlay hidden">
+                <h2 id="panelTitle"></h2>
+                <div id="panelBody"></div><button id="back">BACK</button>
+            </section>
+        </div>
+        <div id="hud" class="hud hidden">
+            <div><small>VITAL SIGNS</small>
+                <div class="meter"><i id="health"></i></div><b id="hp"></b>
+            </div>
+            <div><small>OBJECTIVE</small><b>Training car · Test your equipment</b></div>
+            <div><small>SERVICE PISTOL</small><strong id="ammo"></strong></div><button id="pause">Ⅱ PAUSE</button>
+        </div>
+        <div id="hint" class="keys"><span>A / D · Move</span><span>SPACE · Jump</span><span>F · Fire</span><span>R ·
+                Reload</span><span>ESC · Pause</span></div>
+    </main>
+    <footer>● SIGNAL ACTIVE <span>DEVELOPMENT BUILD 02</span></footer>
+    <script type="module" src="src/main.js"></script>
+</body>
+
+</html>
