@@ -1,13 +1,21 @@
+
 const $ = id => document.getElementById(id);
 
 export class UI {
     constructor(game) {
         this.game = game;
 
-        // Start game button
+        // Start game
         $('play').onclick = () => game.start();
 
-        // Controls button
+        // Pause game
+        $('pause').onclick = () => {
+            if (game.state === 'playing') {
+                game.setState('paused');
+            }
+        };
+
+        // Controls
         $('controls').onclick = () => {
             this.panel(
                 'HOW TO PLAY',
@@ -19,7 +27,7 @@ export class UI {
             );
         };
 
-        // Settings button
+        // Settings
         $('settings').onclick = () => {
             this.panel(
                 'SETTINGS',
@@ -33,7 +41,7 @@ export class UI {
             };
         };
 
-        // Back button
+        // Back and resume button
         $('back').onclick = () => {
             if (game.state === 'paused') {
                 game.resume();
@@ -43,7 +51,7 @@ export class UI {
         };
     }
 
-    // Display a menu panel
+    // Display menu panel
     panel(title, body, button = 'BACK') {
         $('menu').classList.add('hidden');
         $('panel').classList.remove('hidden');
@@ -53,7 +61,7 @@ export class UI {
         $('back').textContent = button;
     }
 
-    // Change interface based on game state
+    // Update game state
     state(state) {
         $('menu').classList.toggle(
             'hidden',
