@@ -1,11 +1,33 @@
+:root {
+    --color-background: #101b25;
+    --color-text: #edf5fa;
+    --color-text-muted: #b6cbd8;
+    --color-copy: #d5e4ec;
+    --color-accent: #ffd18a;
+    --color-highlight: #ffc36b;
+    --color-status: #9de5d6;
+    --color-surface: #233646;
+    --color-stage: #405a6b;
+    --color-border: #526b7d;
+    --color-button-text: #eaf3fa;
+    --color-button-background: #2d4355;
+    --color-button-border: #7994a5;
+    --color-button-hover: #496779;
+    --color-play-text: #18232b;
+    --color-meter-fill: #70dfc0;
+    --color-overlay-strong: #101b25f5;
+    --color-overlay-medium: #101b25df;
+    --color-overlay-light: #101b2530;
+}
+
 * {
     box-sizing: border-box
 }
 
 body {
     margin: 0;
-    background: #101b25;
-    color: #edf5fa;
+    background: var(--color-background);
+    color: var(--color-text);
     font: 16px system-ui, sans-serif
 }
 
@@ -21,7 +43,7 @@ footer {
 
 header b {
     letter-spacing: .14em;
-    color: #ffd18a
+    color: var(--color-accent)
 }
 
 header span,
@@ -29,7 +51,7 @@ footer,
 small {
     font-size: 12px;
     letter-spacing: .1em;
-    color: #b6cbd8
+    color: var(--color-text-muted)
 }
 
 main {
@@ -46,8 +68,8 @@ main {
     justify-content: space-between;
     gap: 16px;
     padding: 14px 18px;
-    background: #233646;
-    border: 1px solid #526b7d
+    background: var(--color-surface);
+    border: 1px solid var(--color-border)
 }
 
 .top {
@@ -60,14 +82,14 @@ main {
 }
 
 .status {
-    color: #9de5d6;
+    color: var(--color-status);
     font-size: 12px
 }
 
 .stage {
     position: relative;
     overflow: hidden;
-    background: #405a6b
+    background: var(--color-stage)
 }
 
 canvas {
@@ -84,7 +106,7 @@ canvas {
     justify-content: center;
     align-items: flex-start;
     padding: 4% 7%;
-    background: linear-gradient(90deg, #101b25f5 0%, #101b25df 34%, #101b2530 78%)
+    background: linear-gradient(90deg, var(--color-overlay-strong) 0%, var(--color-overlay-medium) 34%, var(--color-overlay-light) 78%)
 }
 
 h1 {
@@ -96,7 +118,7 @@ h1 {
 
 em {
     font-style: normal;
-    color: #ffc36b
+    color: var(--color-highlight)
 }
 
 h2 {
@@ -105,16 +127,16 @@ h2 {
 }
 
 p {
-    color: #d5e4ec;
+    color: var(--color-copy);
     margin: 8px 0 16px
 }
 
 button {
     font: 700 14px system-ui;
     letter-spacing: .06em;
-    color: #eaf3fa;
-    background: #2d4355;
-    border: 1px solid #7994a5;
+    color: var(--color-button-text);
+    background: var(--color-button-background);
+    border: 1px solid var(--color-button-border);
     border-radius: 6px;
     padding: 11px 18px;
     cursor: pointer
@@ -122,14 +144,14 @@ button {
 
 button:hover,
 button:focus-visible {
-    background: #496779;
-    outline: 2px solid #ffc36b
+    background: var(--color-button-hover);
+    outline: 2px solid var(--color-highlight)
 }
 
 #play {
-    background: #ffc36b;
-    color: #18232b;
-    border-color: #ffc36b
+    background: var(--color-highlight);
+    color: var(--color-play-text);
+    border-color: var(--color-highlight)
 }
 
 .overlay button {
@@ -154,7 +176,7 @@ button:focus-visible {
 .meter {
     width: 150px;
     height: 9px;
-    background: #101b25;
+    background: var(--color-background);
     border-radius: 5px;
     overflow: hidden;
     margin: 5px 0
@@ -163,18 +185,18 @@ button:focus-visible {
 .meter i {
     display: block;
     height: 100%;
-    background: #70dfc0
+    background: var(--color-meter-fill)
 }
 
 .hud strong {
     font-size: 26px;
-    color: #ffd18a
+    color: var(--color-accent)
 }
 
 .keys {
     flex-wrap: wrap;
     font-size: 13px;
-    color: #d5e4ec;
+    color: var(--color-copy);
     border-radius: 0 0 12px 12px
 }
 
