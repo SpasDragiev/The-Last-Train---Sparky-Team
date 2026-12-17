@@ -1,5 +1,6 @@
 import { Player } from './player.js';
 import { UI } from './ui.js';
+import { Enemy } from '../enemy.js';
 
 export class Game {
     constructor(canvas, input) {
@@ -21,8 +22,26 @@ export class Game {
 
         this.camera = 0;
 
+        this.enemies = [];
+        this.spits = [];
+
+        this.resetEnemies();
+
         this.ui = new UI(this);
         this.ui.state(this.state);
+    }
+
+    // ENEMIES
+
+    resetEnemies() {
+        this.enemies = [
+            new Enemy('shambler', 700),
+            new Enemy('crawler', 1100),
+            new Enemy('spitter', 1500),
+            new Enemy('brute', 1900)
+        ];
+
+        this.spits = [];
     }
 
     // GAME STATES
@@ -35,6 +54,7 @@ export class Game {
     start() {
         this.player = new Player();
         this.camera = 0;
+        this.resetEnemies();
         this.setState('playing');
     }
 
@@ -111,6 +131,42 @@ export class Game {
             dt,
             this.input,
             this.world
+        );
+
+        // Update enemies
+        for (const enemy of this.enemies) {
+            const spit = enemy.update(dt, this.player);
+
+            if (spit) {
+                this.spits.push(spit);
+            }
+
+            // Player bullets hit enemies
+            for (const bullet of this.player.bullets) {
+                if (
+                    !enemy.dead &&
+                    bullet.x < enemy.x + enemy.w &&
+                    bullet.x + 13 > enemy.x &&
+                    bullet.y < enemy.y + enemy.h &&
+                    bullet.y + 3 > enemy.y
+                ) {
+                    enemy.hit(25);
+                    bullet.x = -100;
+                    break;
+                }
+            }
+        }
+
+        // Update enemy projectiles
+        for (const spit of this.spits) {
+            spit.update(dt, this.player, this.world);
+        }
+
+        // Remove defeated enemies and old projectiles
+        this.enemies = this.enemies.filter(enemy => !enemy.dead);
+        this.spits = this.spits.filter(spit => !spit.dead);
+        this.player.bullets = this.player.bullets.filter(
+            bullet => bullet.x > 0
         );
 
         // Camera follows player
@@ -262,6 +318,16 @@ export class Game {
 
         // Draw player
         this.player.draw(c);
+
+        // Draw enemies
+        for (const enemy of this.enemies) {
+            enemy.draw(c);
+        }
+
+        // Draw projectiles
+        for (const spit of this.spits) {
+            spit.draw(c);
+        }
 
         c.restore();
     }
