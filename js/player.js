@@ -1,3 +1,4 @@
+
 export class Player {
     constructor() {
         this.x = 170;
@@ -22,6 +23,7 @@ export class Player {
         this.bullets = [];
     }
 
+    // Receive damage
     damage(amount) {
         this.health = Math.max(0, this.health - amount);
     }
@@ -112,9 +114,11 @@ export class Player {
 
         // Update bullets
         for (const b of this.bullets) {
+            b.previousX = b.x;
             b.x += b.vx * dt;
         }
 
+        // Remove bullets outside the world
         this.bullets = this.bullets.filter(
             b => b.x > 0 && b.x < world.width
         );

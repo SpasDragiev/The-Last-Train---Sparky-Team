@@ -1,5 +1,6 @@
 import { Player } from './player.js';
 import { UI } from './ui.js';
+import { Enemy } from './enemy.js';
 
 export class Game {
     constructor(canvas, input) {
@@ -21,6 +22,9 @@ export class Game {
 
         this.camera = 0;
 
+        this.enemies = [];
+        this.spits = [];
+
         this.ui = new UI(this);
         this.ui.state(this.state);
     }
@@ -35,6 +39,17 @@ export class Game {
     start() {
         this.player = new Player();
         this.camera = 0;
+
+        // Spawn enemies
+        this.enemies = [
+            new Enemy('shambler', 700),
+            new Enemy('crawler', 1050),
+            new Enemy('spitter', 1450),
+            new Enemy('brute', 1900)
+        ];
+
+        this.spits = [];
+
         this.setState('playing');
     }
 
@@ -111,6 +126,77 @@ export class Game {
             dt,
             this.input,
             this.world
+        );
+
+        // Update enemies
+        for (const enemy of this.enemies) {
+            if (enemy.dead) continue;
+
+            const spit = enemy.update(
+                dt,
+                this.player
+            );
+
+            if (spit) {
+                this.spits.push(spit);
+            }
+        }
+
+        // Update spitter projectiles
+        for (const spit of this.spits) {
+            spit.update(
+                dt,
+                this.player,
+                this.world
+            );
+        }
+
+        // Remove inactive projectiles
+        this.spits = this.spits.filter(
+            spit => !spit.dead
+        );
+
+        // Bullet collisions
+        this.player.bullets = this.player.bullets.filter(b => {
+            const previousX = b.previousX ?? b.x;
+
+            const left = Math.min(
+                b.x,
+                previousX
+            );
+
+            const right = Math.max(
+                b.x,
+                previousX
+            ) + 13;
+
+            const targets = this.enemies.filter(e =>
+                !e.dead &&
+                right >= e.x &&
+                left <= e.x + e.w &&
+                b.y + 3 >= e.y &&
+                b.y <= e.y + e.h
+            );
+
+            targets.sort((a, z) =>
+                b.vx > 0
+                    ? a.x - z.x
+                    : z.x - a.x
+            );
+
+            if (!targets.length) {
+                return true;
+            }
+
+            // Bullet damage
+            targets[0].hit(25);
+
+            return false;
+        });
+
+        // Remove defeated enemies
+        this.enemies = this.enemies.filter(
+            enemy => !enemy.dead
         );
 
         // Camera follows player
@@ -258,6 +344,20 @@ export class Game {
             c.moveTo(x, 620);
             c.lineTo(x - 45, 720);
             c.stroke();
+        }
+
+        // Draw enemies
+        for (const enemy of this.enemies) {
+            if (!enemy.dead) {
+                enemy.draw(c);
+            }
+        }
+
+        // Draw spitter projectiles
+        for (const spit of this.spits) {
+            if (!spit.dead) {
+                spit.draw(c);
+            }
         }
 
         // Draw player

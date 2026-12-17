@@ -41,17 +41,19 @@ export class UI {
             };
         };
 
-        // Back and resume button
+        // Main panel button
         $('back').onclick = () => {
             if (game.state === 'paused') {
                 game.resume();
+            } else if (game.state === 'gameover') {
+                game.start();
             } else {
                 game.menu();
             }
         };
     }
 
-    // Display menu panel
+    // Display panel
     panel(title, body, button = 'BACK') {
         $('menu').classList.add('hidden');
         $('panel').classList.remove('hidden');
@@ -61,7 +63,7 @@ export class UI {
         $('back').textContent = button;
     }
 
-    // Update game state
+    // Game states
     state(state) {
         $('menu').classList.toggle(
             'hidden',
@@ -80,25 +82,29 @@ export class UI {
             state !== 'playing'
         );
 
-        // Pause screen
+        // Pause menu
         if (state === 'paused') {
             this.panel(
                 'JOURNEY PAUSED',
                 'The train is still moving.',
                 'RESUME'
             );
+
+            this.addExtraButtons();
         }
 
-        // Game over screen
+        // Game over menu
         if (state === 'gameover') {
             this.panel(
                 'SIGNAL LOST',
                 'Your journey has ended.',
-                'MAIN MENU'
+                'RESTART'
             );
+
+            this.addMenuButton();
         }
 
-        // Victory screen
+        // Victory menu
         if (state === 'victory') {
             this.panel(
                 'SAFE STATION',
@@ -108,7 +114,35 @@ export class UI {
         }
     }
 
-    // Update health and ammunition
+    // Additional pause buttons
+    addExtraButtons() {
+        const restart = document.createElement('button');
+
+        restart.textContent = 'RESTART';
+
+        restart.onclick = () => {
+            this.game.start();
+        };
+
+        $('panelBody').appendChild(restart);
+
+        this.addMenuButton();
+    }
+
+    // Return to main menu
+    addMenuButton() {
+        const menu = document.createElement('button');
+
+        menu.textContent = 'MAIN MENU';
+
+        menu.onclick = () => {
+            this.game.menu();
+        };
+
+        $('panelBody').appendChild(menu);
+    }
+
+    // Update HUD
     update(p) {
         $('health').style.width = p.health + '%';
 
